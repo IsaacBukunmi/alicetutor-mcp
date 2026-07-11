@@ -198,6 +198,10 @@ function createServer(env: Env) {
 
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+		console.log('MCP request received')
+		console.log('Auth header:', request.headers.get('Authorization'))
+		console.log('Method:', request.method)
+		
 	  // Handle CORS preflight
 	  if (request.method === 'OPTIONS') {
 		return new Response(null, {
